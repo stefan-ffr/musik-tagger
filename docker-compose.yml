@@ -1,0 +1,34 @@
+services:
+  musik-tagger:
+    build: .
+    container_name: musik-tagger
+    environment:
+      # API Keys
+      - ACOUSTID_API_KEY=${ACOUSTID_API_KEY:-}
+      - LASTFM_API_KEY=${LASTFM_API_KEY:-}
+      
+      # Parallelisierung
+      - PARALLEL_JOBS=${PARALLEL_JOBS:-8}
+      - FFMPEG_THREADS=${FFMPEG_THREADS:-2}
+      
+      # Konvertierung
+      - AUDIO_BITRATE=${AUDIO_BITRATE:-320k}
+      - AUDIO_CODEC=${AUDIO_CODEC:-libmp3lame}
+      - CONVERT_FORMATS=${CONVERT_FORMATS:-m4a,flac,wav,ogg,wma,aac}
+      
+      # Import-Verhalten
+      - DELETE_SKIPPED=${DELETE_SKIPPED:-true}
+      - DELETE_CORRUPTED=${DELETE_CORRUPTED:-true}
+      - SKIP_DUPLICATES=${SKIP_DUPLICATES:-true}
+      - MOVE_FILES=${MOVE_FILES:-true}
+      
+      # Matching
+      - MATCH_THRESHOLD=${MATCH_THRESHOLD:-0.04}
+      - QUIET_FALLBACK=${QUIET_FALLBACK:-skip}
+      
+      # Logging
+      - VERBOSE=${VERBOSE:-false}
+    volumes:
+      - ${INPUT_PATH:-./input}:/musik-input
+      - ${OUTPUT_PATH:-./output}:/musik-output
+    restart: "no"
